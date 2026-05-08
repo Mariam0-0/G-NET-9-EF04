@@ -11,18 +11,19 @@ namespace G_NET_9_EF04.Models
     public class Account
     {
         [Key]
+        [DatabaseGenerated(DatabaseGeneratedOption.None)]
         public int AccountNumber { get; set; }
 
         public decimal CurrentBalance { get; set; }
         public string AccountType { get; set; }
-        public DateTime MyProperty { get; set; }
+        public DateTime OpeningDate { get; set; }
 
 
         // relations 
 
         // Branch - Account
         public Branch AccountBranch { get; set; }
-        public int BranchId { get; set; }
+        public string BranchCode { get; set; }
 
         // Account - Transaction
         public ICollection<Transaction> Transactions { get; set; }
