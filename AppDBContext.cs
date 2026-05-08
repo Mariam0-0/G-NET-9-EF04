@@ -30,7 +30,7 @@ namespace G_NET_9_EF04
             modelBuilder.Entity<Account>()
                 .HasOne(A => A.AccountBranch)
                 .WithMany(B => B.BranchAccounts)
-                .HasForeignKey(A => A.BranchId);
+                .HasForeignKey(A => A.BranchCode);
 
             #endregion
 
@@ -52,5 +52,6 @@ namespace G_NET_9_EF04
         public DbSet<Customer> Customers { get; set; }
         public DbSet<Manager> Managers { get; set; }
         public DbSet<Transaction> Transactions { get; set; }
+        public DbSet<AccountCustomer> AccountCustomers { get; set; }
     }
 }

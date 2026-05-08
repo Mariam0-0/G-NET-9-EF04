@@ -25,27 +25,25 @@ namespace G_NET_9_EF04.Migrations
             modelBuilder.Entity("G_NET_9_EF04.Models.Account", b =>
                 {
                     b.Property<int>("AccountNumber")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("AccountNumber"));
 
                     b.Property<string>("AccountType")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("BranchId")
-                        .HasColumnType("int");
+                    b.Property<string>("BranchCode")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
 
                     b.Property<decimal>("CurrentBalance")
                         .HasColumnType("decimal(18,2)");
 
-                    b.Property<DateTime>("MyProperty")
+                    b.Property<DateTime>("OpeningDate")
                         .HasColumnType("datetime2");
 
                     b.HasKey("AccountNumber");
 
-                    b.HasIndex("BranchId");
+                    b.HasIndex("BranchCode");
 
                     b.ToTable("Accounts");
                 });
@@ -73,16 +71,13 @@ namespace G_NET_9_EF04.Migrations
 
                     b.HasIndex("CustomerId");
 
-                    b.ToTable("AccountCustomer");
+                    b.ToTable("AccountCustomers");
                 });
 
             modelBuilder.Entity("G_NET_9_EF04.Models.Branch", b =>
                 {
-                    b.Property<int>("Code")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Code"));
+                    b.Property<string>("Code")
+                        .HasColumnType("nvarchar(450)");
 
                     b.Property<string>("Address")
                         .IsRequired()
@@ -123,9 +118,8 @@ namespace G_NET_9_EF04.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("DateOfBirth")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<DateTime>("DateOfBirth")
+                        .HasColumnType("datetime2");
 
                     b.Property<string>("Email")
                         .IsRequired()
@@ -135,8 +129,9 @@ namespace G_NET_9_EF04.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("NationalId")
-                        .HasColumnType("int");
+                    b.Property<string>("NationalId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("PhoneNumber")
                         .IsRequired()
@@ -211,7 +206,7 @@ namespace G_NET_9_EF04.Migrations
                 {
                     b.HasOne("G_NET_9_EF04.Models.Branch", "AccountBranch")
                         .WithMany("BranchAccounts")
-                        .HasForeignKey("BranchId")
+                        .HasForeignKey("BranchCode")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 

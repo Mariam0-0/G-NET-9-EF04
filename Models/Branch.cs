@@ -12,7 +12,7 @@ namespace G_NET_9_EF04.Models
     public class Branch
     {
         [Key]
-        public int Code { get; set; }
+        public string Code { get; set; }
         public string Name { get; set; }
         public string Address { get; set; }
         public string PhoneNumber { get; set; }
